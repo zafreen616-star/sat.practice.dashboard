@@ -1,500 +1,528 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAT Practice Tests</title>
+<title>SAT Practice Score Report</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:#f1f7fb;
-color:#101820;
-font-family:Arial,Helvetica,sans-serif;
+* {
+  box-sizing: border-box;
 }
 
-header{
-max-width:1320px;
-margin:auto;
-padding:22px 26px 18px;
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f4f5fb;
 }
 
-h1{
-font-size:34px;
-margin:0;
-color:#171c20;
+header {
+  height: 82px;
+  background: #399bd5;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 18px;
 }
 
-.disclaimer{
-max-width:1320px;
-margin:0 auto 18px;
-padding:0 26px;
+.logo {
+  background: #222;
+  height: 82px;
+  width: 75px;
+  margin-left: -22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
 }
 
-.disclaimer div{
-background:#fff4d8;
-border:1px solid #e3c777;
-border-left:5px solid #b68119;
-padding:10px 13px;
-font-size:13px;
-color:#5e491b;
+.brand {
+  font-size: 29px;
+  font-weight: bold;
 }
 
-main{
-max-width:1320px;
-margin:auto;
-padding:0 26px 34px;
+.greeting {
+  margin-left: auto;
+  font-size: 16px;
 }
 
-.cards{
-display:flex;
-flex-flow:row nowrap;
-gap:22px;
-overflow-x:auto;
-overflow-y:hidden;
-padding:2px 2px 18px;
-scroll-snap-type:x mandatory;
-scrollbar-width:thin;
-scrollbar-color:#8aa6ba #dce7ee;
--webkit-overflow-scrolling:touch;
+.top-title {
+  background: white;
+  padding: 25px 30px;
+  font-size: 21px;
+  font-weight: bold;
 }
 
-.card{
-background:white;
-border:1px solid #d4dfe6;
-border-radius:19px;
-overflow:hidden;
-box-shadow:0 4px 9px #0c2e481c;
-display:flex;
-flex:0 0 334px;
-flex-direction:column;
-min-height:620px;
-scroll-snap-align:start;
+.disclaimer {
+  background: #fff4d6;
+  color: #604b00;
+  padding: 9px 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .3px;
 }
 
-.cardtop{
-background:#06466b;
-color:white;
-padding:15px 19px;
+.blue-section {
+  background: #394fc1;
+  color: white;
+  padding: 65px 30px 95px;
 }
 
-.sat{
-font-size:30px;
-font-weight:750;
-letter-spacing:-1px;
+.blue-section h1 {
+  font-size: 43px;
+  font-weight: normal;
+  margin: 0 0 25px;
 }
 
-.blueband{
-background:#0873b4;
-color:white;
-padding:8px 19px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-font-weight:bold;
+.blue-section p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 4px 0;
 }
 
-.practice{
-font-size:18px;
+.score-card {
+  background: white;
+  border-radius: 28px;
+  max-width: 650px;
+  margin: -75px auto 40px;
+  padding: 32px 25px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.08);
+  position: relative;
 }
 
-.blueband time{
-font-size:13px;
-white-space:nowrap;
+.score-overview {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
 }
 
-.scorearea{
-background:#f0f7fb;
-text-align:center;
-padding:26px 12px 25px;
+.total-label {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 10px;
 }
 
-.scorelabel{
-font-size:15px;
-font-weight:bold;
-margin-bottom:3px;
+.total-score {
+  font-size: 86px;
+  font-weight: bold;
+  margin: 10px 0;
 }
 
-.total{
-font-size:72px;
-line-height:1.12;
-font-weight:750;
-letter-spacing:-2px;
-color:#05090d;
+.score-range {
+  font-size: 18px;
 }
 
-.range{
-font-size:16px;
-color:#40576a;
-text-decoration:underline;
-text-decoration-style:dotted;
-text-underline-offset:4px;
-margin-top:9px;
+.section-label {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
 }
 
-.sections{
-padding:4px 19px 0;
+.section-score {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 5px;
 }
 
-.section{
-padding:11px 0 8px;
-border-bottom:1px solid #d7dfe5;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
+.section-item {
+  margin-bottom: 24px;
 }
 
-.section:last-child{
-border-bottom:0;
+.divider {
+  border: none;
+  border-top: 2px solid #333;
+  margin: 20px 0;
 }
 
-.sectionname{
-font-size:18px;
+.description {
+  font-size: 18px;
+  line-height: 1.7;
 }
 
-.sectionrange{
-font-size:15px;
-margin-top:3px;
+.details-button {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  margin-top: 30px;
+  border: 2px solid #394fc1;
+  border-radius: 50px;
+  background: white;
+  color: #394fc1;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.sectionnum{
-font-size:29px;
+.download {
+  text-align: center;
+  margin: 35px 0 20px;
+  font-size: 18px;
 }
 
-.actions{
-padding:18px 19px 20px;
-display:grid;
-gap:8px;
+.details-page {
+  display: none;
 }
 
-button{
-font:700 15px Arial;
-cursor:pointer;
+.breadcrumb {
+  background: white;
+  padding: 25px 30px;
+  font-size: 16px;
 }
 
-.detailbtn{
-background:#ffda00;
-border:1px solid #171717;
-border-radius:28px;
-padding:13px 12px;
-color:#050505;
+.breadcrumb a {
+  color: #222;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
-.detailbtn:hover{
-background:#f3cd00;
+.details-blue {
+  background: #394fc1;
+  color: white;
+  padding: 45px 30px 65px;
 }
 
-.linkbtn{
-background:white;
-border:1px solid #222;
-border-radius:28px;
-padding:12px;
-color:#111;
+.details-blue h1 {
+  font-size: 43px;
+  font-weight: normal;
+  margin: 0 0 25px;
 }
 
-.more{
-background:white;
-border:0;
-text-decoration:underline;
-padding:9px;
-color:#111;
-font-size:15px;
+.details-blue p {
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-.details{
-display:none;
-margin:0 19px 18px;
-padding:13px;
-background:#f7fafc;
-border:1px solid #d9e2e9;
-border-radius:9px;
-font-size:13px;
+.details-card {
+  max-width: 650px;
+  margin: -10px auto 40px;
+  background: white;
+  border-radius: 28px;
+  padding: 28px 24px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.08);
 }
 
-.details.open{
-display:block;
+.total-line {
+  font-size: 20px;
+  font-weight: bold;
 }
 
-.details h3{
-margin:0 0 9px;
-color:#06466b;
-font-size:15px;
+.range-line {
+  font-size: 14px;
+  margin-top: 12px;
 }
 
-.skill{
-margin:10px 0;
+.details-card h2 {
+  font-size: 29px;
+  margin-top: 45px;
 }
 
-.skilltop{
-display:flex;
-justify-content:space-between;
-gap:8px;
+.explanation {
+  font-size: 17px;
+  line-height: 1.7;
 }
 
-.bar{
-height:7px;
-background:#dfe8ee;
-margin-top:5px;
-border-radius:6px;
-overflow:hidden;
+.subject {
+  margin-top: 35px;
 }
 
-.bar span{
-display:block;
-height:100%;
-background:#0873b4;
+.subject h3 {
+  font-size: 22px;
 }
 
-footer{
-max-width:1320px;
-margin:auto;
-padding:0 26px 25px;
-color:#627282;
-font-size:11px;
+.subject-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-@media(max-width:450px){
-.card{
-flex-basis:86vw;
-min-height:0;
+.gauge {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #303eaa 0deg 245deg,
+    #e9e9ed 245deg 360deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
 }
-header{padding:20px 16px 15px}
-h1{font-size:29px}
-.disclaimer{padding:0 16px}
-main{padding:0 16px 28px}
+
+.gauge-inner {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+}
+
+.gauge-score {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.gauge-word {
+  font-size: 13px;
+}
+
+.benchmark {
+  flex: 1;
+  min-width: 180px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.benchmark strong {
+  display: block;
+  margin-top: 12px;
+}
+
+.small-range {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.subject-divider {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 30px 0;
+}
+
+.back-button {
+  border: none;
+  background: none;
+  color: #394fc1;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+  .brand {
+    font-size: 25px;
+  }
+
+  .greeting {
+    font-size: 14px;
+  }
+
+  .blue-section h1,
+  .details-blue h1 {
+    font-size: 38px;
+  }
+
+  .score-card {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .details-card {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .total-score {
+    font-size: 68px;
+  }
+
+  .score-overview {
+    gap: 12px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="disclaimer">
+  INDEPENDENT MOCK SCORE REPORT — NOT AN OFFICIAL COLLEGE BOARD RECORD
+</div>
+
 <header>
-<h1>SAT Practice Tests</h1>
+  <div class="logo">♧</div>
+  <div class="brand">SAT Practice</div>
+  <div class="greeting">Hi, Student</div>
 </header>
 
+<div class="top-title">Your Score Reports</div>
 
-<main>
-<div class="cards">
+<!-- FIRST SCREEN -->
+<div id="homePage">
 
-<!-- PRACTICE 6 -->
-<article class="card">
-<div class="cardtop"><div class="sat">SAT</div></div>
-<div class="blueband">
-<span class="practice">PRACTICE 6</span>
-<time>November 25, 2026</time>
-</div>
-<div class="scorearea">
-<div class="scorelabel">TOTAL SCORE</div>
-<div class="total">1240</div>
-<div class="range">400-1600</div>
-</div>
-<div class="sections">
-<div class="section">
-<div><div class="sectionname">Reading and Writing</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">620</div>
-</div>
-<div class="section">
-<div><div class="sectionname">Math</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">620</div>
-</div>
-</div>
-<div class="actions">
-<button class="detailbtn" onclick="toggleDetails('d1')">Score Details</button>
-<button class="linkbtn" onclick="toggleDetails('d1')">View Skill Breakdown ↗</button>
-<button class="more" onclick="toggleDetails('d1')">☷ Explore Performance</button>
-</div>
-<div class="details" id="d1">
-<h3>Reading and Writing</h3>
-<div class="skill"><div class="skilltop"><span>Information and Ideas</span><b>70%</b></div><div class="bar"><span style="width:70%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Craft and Structure</span><b>72%</b></div><div class="bar"><span style="width:72%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Expression of Ideas</span><b>78%</b></div><div class="bar"><span style="width:78%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Standard English Conventions</span><b>74%</b></div><div class="bar"><span style="width:74%"></span></div></div>
-<h3>Math</h3>
-<div class="skill"><div class="skilltop"><span>Algebra</span><b>70%</b></div><div class="bar"><span style="width:70%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Advanced Math</span><b>66%</b></div><div class="bar"><span style="width:66%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Problem-Solving and Data Analysis</span><b>76%</b></div><div class="bar"><span style="width:76%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Geometry and Trigonometry</span><b>68%</b></div><div class="bar"><span style="width:68%"></span></div></div>
-</div>
-</article>
+  <section class="blue-section">
+    <h1>Your Latest Test</h1>
+    <p>SAT December 5, 2026 Practice Test</p>
+    <p>Tested on: Dec 5, 2026, 11th Grade</p>
+  </section>
 
-<!-- PRACTICE 5 -->
-<article class="card">
-<div class="cardtop"><div class="sat">SAT</div></div>
-<div class="blueband">
-<span class="practice">PRACTICE 5</span>
-<time>November 25, 2026</time>
-</div>
-<div class="scorearea">
-<div class="scorelabel">TOTAL SCORE</div>
-<div class="total">1190</div>
-<div class="range">400-1600</div>
-</div>
-<div class="sections">
-<div class="section">
-<div><div class="sectionname">Reading and Writing</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">590</div>
-</div>
-<div class="section">
-<div><div class="sectionname">Math</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">600</div>
-</div>
-</div>
-<div class="actions">
-<button class="detailbtn" onclick="toggleDetails('d2')">Score Details</button>
-<button class="linkbtn" onclick="toggleDetails('d2')">View Skill Breakdown ↗</button>
-<button class="more" onclick="toggleDetails('d2')">☷ Explore Performance</button>
-</div>
-<div class="details" id="d2">
-<h3>Reading and Writing</h3>
-<div class="skill"><div class="skilltop"><span>Information and Ideas</span><b>62%</b></div><div class="bar"><span style="width:62%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Craft and Structure</span><b>68%</b></div><div class="bar"><span style="width:68%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Expression of Ideas</span><b>74%</b></div><div class="bar"><span style="width:74%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Standard English Conventions</span><b>70%</b></div><div class="bar"><span style="width:70%"></span></div></div>
-<h3>Math</h3>
-<div class="skill"><div class="skilltop"><span>Algebra</span><b>66%</b></div><div class="bar"><span style="width:66%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Advanced Math</span><b>58%</b></div><div class="bar"><span style="width:58%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Problem-Solving and Data Analysis</span><b>72%</b></div><div class="bar"><span style="width:72%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Geometry and Trigonometry</span><b>64%</b></div><div class="bar"><span style="width:64%"></span></div></div>
-</div>
-</article>
+  <div class="score-card">
 
-<!-- PRACTICE 4 - SEPTEMBER 2026 -->
-<article class="card">
-<div class="cardtop"><div class="sat">SAT</div></div>
-<div class="blueband">
-<span class="practice">PRACTICE 4</span>
-<time>September 7, 2026</time>
-</div>
-<div class="scorearea">
-<div class="scorelabel">TOTAL SCORE</div>
-<div class="total">1200</div>
-<div class="range">400-1600</div>
-</div>
-<div class="sections">
-<div class="section">
-<div><div class="sectionname">Reading and Writing</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">590</div>
-</div>
-<div class="section">
-<div><div class="sectionname">Math</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">610</div>
-</div>
-</div>
-<div class="actions">
-<button class="detailbtn" onclick="toggleDetails('d3')">Score Details</button>
-<button class="linkbtn" onclick="toggleDetails('d3')">View Skill Breakdown ↗</button>
-<button class="more" onclick="toggleDetails('d3')">☷ Explore Performance</button>
-</div>
-<div class="details" id="d3">
-<h3>Reading and Writing</h3>
-<div class="skill"><div class="skilltop"><span>Information and Ideas</span><b>66%</b></div><div class="bar"><span style="width:66%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Craft and Structure</span><b>63%</b></div><div class="bar"><span style="width:63%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Expression of Ideas</span><b>72%</b></div><div class="bar"><span style="width:72%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Standard English Conventions</span><b>68%</b></div><div class="bar"><span style="width:68%"></span></div></div>
-<h3>Math</h3>
-<div class="skill"><div class="skilltop"><span>Algebra</span><b>70%</b></div><div class="bar"><span style="width:70%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Advanced Math</span><b>64%</b></div><div class="bar"><span style="width:64%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Problem-Solving and Data Analysis</span><b>73%</b></div><div class="bar"><span style="width:73%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Geometry and Trigonometry</span><b>67%</b></div><div class="bar"><span style="width:67%"></span></div></div>
-</div>
-</article>
+    <div class="score-overview">
 
-<!-- PRACTICE 7 -->
-<article class="card">
-<div class="cardtop"><div class="sat">SAT</div></div>
-<div class="blueband">
-<span class="practice">PRACTICE 7</span>
-<time>June 5, 2026</time>
-</div>
-<div class="scorearea">
-<div class="scorelabel">TOTAL SCORE</div>
-<div class="total">1160</div>
-<div class="range">400-1600</div>
-</div>
-<div class="sections">
-<div class="section">
-<div><div class="sectionname">Reading and Writing</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">570</div>
-</div>
-<div class="section">
-<div><div class="sectionname">Math</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">590</div>
-</div>
-</div>
-<div class="actions">
-<button class="detailbtn" onclick="toggleDetails('d4')">Score Details</button>
-<button class="linkbtn" onclick="toggleDetails('d4')">View Skill Breakdown ↗</button>
-<button class="more" onclick="toggleDetails('d4')">☷ Explore Performance</button>
-</div>
-<div class="details" id="d4">
-<h3>Reading and Writing</h3>
-<div class="skill"><div class="skilltop"><span>Information and Ideas</span><b>60%</b></div><div class="bar"><span style="width:60%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Craft and Structure</span><b>64%</b></div><div class="bar"><span style="width:64%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Expression of Ideas</span><b>69%</b></div><div class="bar"><span style="width:69%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Standard English Conventions</span><b>66%</b></div><div class="bar"><span style="width:66%"></span></div></div>
-<h3>Math</h3>
-<div class="skill"><div class="skilltop"><span>Algebra</span><b>65%</b></div><div class="bar"><span style="width:65%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Advanced Math</span><b>61%</b></div><div class="bar"><span style="width:61%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Problem-Solving and Data Analysis</span><b>70%</b></div><div class="bar"><span style="width:70%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Geometry and Trigonometry</span><b>63%</b></div><div class="bar"><span style="width:63%"></span></div></div>
-</div>
-</article>
+      <div>
+        <div class="total-label">TOTAL SCORE</div>
+        <div class="total-score">1190</div>
+        <div class="score-range">400 - 1600</div>
+      </div>
 
-<!-- PRACTICE 4 - JULY 2025 -->
-<article class="card">
-<div class="cardtop"><div class="sat">SAT</div></div>
-<div class="blueband">
-<span class="practice">PRACTICE 4</span>
-<time>July 24, 2025</time>
-</div>
-<div class="scorearea">
-<div class="scorelabel">TOTAL SCORE</div>
-<div class="total">1060</div>
-<div class="range">400-1600</div>
-</div>
-<div class="sections">
-<div class="section">
-<div><div class="sectionname">Reading and Writing</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">530</div>
-</div>
-<div class="section">
-<div><div class="sectionname">Math</div><div class="sectionrange">200-800</div></div>
-<div class="sectionnum">530</div>
-</div>
-</div>
-<div class="actions">
-<button class="detailbtn" onclick="toggleDetails('d5')">Score Details</button>
-<button class="linkbtn" onclick="toggleDetails('d5')">View Skill Breakdown ↗</button>
-<button class="more" onclick="toggleDetails('d5')">☷ Explore Performance</button>
-</div>
-<div class="details" id="d5">
-<h3>Reading and Writing</h3>
-<div class="skill"><div class="skilltop"><span>Information and Ideas</span><b>54%</b></div><div class="bar"><span style="width:54%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Craft and Structure</span><b>58%</b></div><div class="bar"><span style="width:58%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Expression of Ideas</span><b>62%</b></div><div class="bar"><span style="width:62%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Standard English Conventions</span><b>60%</b></div><div class="bar"><span style="width:60%"></span></div></div>
-<h3>Math</h3>
-<div class="skill"><div class="skilltop"><span>Algebra</span><b>57%</b></div><div class="bar"><span style="width:57%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Advanced Math</span><b>52%</b></div><div class="bar"><span style="width:52%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Problem-Solving and Data Analysis</span><b>63%</b></div><div class="bar"><span style="width:63%"></span></div></div>
-<div class="skill"><div class="skilltop"><span>Geometry and Trigonometry</span><b>56%</b></div><div class="bar"><span style="width:56%"></span></div></div>
-</div>
-</article>
+      <div>
+        <div class="section-item">
+          <div class="section-label">Reading and Writing</div>
+          <div class="section-score">580</div>
+          <div class="score-range">200 - 800</div>
+        </div>
 
+        <div class="section-item">
+          <div class="section-label">Math</div>
+          <div class="section-score">610</div>
+          <div class="score-range">200 - 800</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <p class="description">
+      Your scores are above the college and career readiness
+      benchmarks in Reading and Writing and Math!
+    </p>
+
+    <button class="details-button" onclick="showDetails()">
+      → See Score Details
+    </button>
+
+    <div class="download">↓ &nbsp; Download Report</div>
+
+  </div>
 </div>
-</main>
+
+
+<!-- SECOND SCREEN -->
+<div id="detailsPage" class="details-page">
+
+  <div class="breadcrumb">
+    <a onclick="showHome()">Home</a> &nbsp; / &nbsp; Score Details
+  </div>
+
+  <section class="details-blue">
+    <h1>Score Details</h1>
+    <p>SAT December 5, 2026 Practice Test</p>
+    <p>Tested on: Dec 5, 2026, 11th Grade</p>
+  </section>
+
+  <div class="details-card">
+
+    <div class="total-line">
+      TOTAL SCORE &nbsp; 1190
+    </div>
+
+    <div class="range-line">
+      <strong>Score Range</strong> &nbsp; 1150-1230
+    </div>
+
+    <hr>
+
+    <h2>Section Scores</h2>
+
+    <p class="explanation">
+      The SAT Reading and Writing section and Math section
+      both focus on the necessary skills for college and career
+      success. View your section scores and compare them
+      against the readiness benchmarks.
+    </p>
+
+    <!-- READING AND WRITING -->
+    <div class="subject">
+      <h3>Reading and Writing</h3>
+
+      <div class="subject-row">
+
+        <div>
+          <div class="gauge">
+            <div class="gauge-inner">
+              <div class="gauge-score">580</div>
+              <div class="gauge-word">SCORE</div>
+            </div>
+          </div>
+          <div class="small-range">200 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 800</div>
+        </div>
+
+        <div class="benchmark">
+          You've met the Reading and Writing benchmark (480)!
+
+          <strong>Score Range</strong>
+          550-610
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="subject-divider">
+
+    <!-- MATH -->
+    <div class="subject">
+      <h3>Math</h3>
+
+      <div class="subject-row">
+
+        <div>
+          <div class="gauge">
+            <div class="gauge-inner">
+              <div class="gauge-score">610</div>
+              <div class="gauge-word">SCORE</div>
+            </div>
+          </div>
+          <div class="small-range">200 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 800</div>
+        </div>
+
+        <div class="benchmark">
+          You've met the Math benchmark (530)!
+
+          <strong>Score Range</strong>
+          580-640
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="subject-divider">
+
+    <button class="back-button" onclick="showHome()">
+      ← Back to Score Report
+    </button>
+
+  </div>
+</div>
 
 
 <script>
-function toggleDetails(id){
-const panel=document.getElementById(id);
-panel.classList.toggle("open");
+function showDetails() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("detailsPage").style.display = "block";
+  window.scrollTo(0, 0);
 }
+
+function showHome() {
+  document.getElementById("detailsPage").style.display = "none";
+  document.getElementById("homePage").style.display = "block";
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
 </script>
 
 </body>
